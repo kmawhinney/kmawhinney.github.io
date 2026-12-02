@@ -19,11 +19,20 @@ interface Props {
   publishedTime?: Date;
   /** Absolute or root-relative URL of a page-specific link-preview image. */
   image?: string;
+  /** Append " — Kealan Mawhinney" to the page title (off for posts). */
+  appendSiteName?: boolean;
 }
 
-const { title, description = SITE.description, type = 'website', publishedTime, image } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  type = 'website',
+  publishedTime,
+  image,
+  appendSiteName = true,
+} = Astro.props;
 const ogImage = new URL(image ?? '/og.png', Astro.site);
-const pageTitle = title ? `${title} — ${SITE.name}` : SITE.name;
+const pageTitle = title ? (appendSiteName ? `${title} — ${SITE.name}` : title) : SITE.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 

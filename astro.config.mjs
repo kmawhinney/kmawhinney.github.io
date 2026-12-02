@@ -1,11 +1,16 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import rehypeExternalLinks from 'rehype-external-links';
 
 export default defineConfig({
   site: 'https://kealanmawhinney.com',
   // Leave the old /writing redirect pages out of the sitemap
   integrations: [sitemap({ filter: (page) => !page.includes('/writing') })],
+  markdown: {
+    // Links in posts that leave the site open in a new tab
+    rehypePlugins: [[rehypeExternalLinks, { target: '_blank', rel: ['noopener'] }]],
+  },
   // Old URLs from when the section was called Writing
   redirects: {
     '/writing': '/insights',

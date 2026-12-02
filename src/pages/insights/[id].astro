@@ -18,7 +18,7 @@ const { cover, coverAlt } = post.data;
 const ogCover = cover ? await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : null;
 ---
 
-<Base title={post.data.title} description={post.data.description} type="article" publishedTime={post.data.date} image={ogCover?.src}>
+<Base title={post.data.title} description={post.data.description} type="article" appendSiteName={false} publishedTime={post.data.date} image={ogCover?.src}>
   <article class="column">
     <a href="/insights" class="back">← Insights</a>
     <header>

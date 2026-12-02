@@ -68,7 +68,7 @@ const items = await Promise.all(
           <div class="what">
             <h2 class="title">{title}</h2>
             <p class="org">
-              {roles ? `${roles.length} roles` : orgUrl ? <a href={orgUrl}>{org}</a> : org}
+              {roles ? `${roles.length} roles` : orgUrl ? <a href={orgUrl} target="_blank" rel="noopener">{org}</a> : org}
               {location && <span> · {location}</span>}
             </p>
             <div class="desc">
@@ -118,7 +118,7 @@ const items = await Promise.all(
                     <div>
                       <p class="role-head">
                         <span class="role-org">
-                          {role.orgUrl ? <a href={role.orgUrl}>{role.org}</a> : role.org}
+                          {role.orgUrl ? <a href={role.orgUrl} target="_blank" rel="noopener">{role.org}</a> : role.org}
                         </span>
                         <span class="role-when">
                           {role.from} – {role.to}
