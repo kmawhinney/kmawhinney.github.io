@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { getPosts } from '../../lib/collections';
 import { formatShortDate } from '../../lib/site';
@@ -11,9 +12,13 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const { cover, coverAlt } = post.data;
+
+// Link previews want 1200x630; crop the banner to that for og:image
+const ogCover = cover ? await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : null;
 ---
 
-<Base title={post.data.title} description={post.data.description} type="article" publishedTime={post.data.date}>
+<Base title={post.data.title} description={post.data.description} type="article" publishedTime={post.data.date} image={ogCover?.src}>
   <article class="column">
     <a href="/insights" class="back">← Insights</a>
     <header>
@@ -24,6 +29,18 @@ const { Content } = await render(post);
       <h1>{post.data.title}</h1>
       {post.data.draft && <p class="draft">Draft · only visible on the dev server</p>}
     </header>
+    {
+      cover && (
+        <Image
+          src={cover}
+          alt={coverAlt}
+          widths={[640, 960, 1280]}
+          sizes="(max-width: 560px) 100vw, 500px"
+          class="cover"
+          loading="eager"
+        />
+      )
+    }
     <div class="prose">
       <Content />
     </div>
@@ -31,6 +48,18 @@ const { Content } = await render(post);
 </Base>
 
 <style>
+  /* Banner between the title and the body */
+  .cover {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    margin: -36px auto 24px;
+    border-radius: 12px;
+    background: var(--fill);
+  }
   article {
     padding-top: 48px;
     padding-bottom: 96px;

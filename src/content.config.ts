@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const insights = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
@@ -15,6 +15,10 @@ const insights = defineCollection({
     featured: z.boolean().default(false),
     // Topic(s) for the post: one or both of these.
     tags: z.array(z.enum(['Career', 'Industry'])).max(2).default([]),
+    // Optional banner shown at the top of the post, and used as its link-preview image.
+    // Path relative to the .md file, e.g. ./images/my-banner.png (ideally 1200x630 or wider).
+    cover: image().optional(),
+    coverAlt: z.string().default(''),
   }),
 });
 

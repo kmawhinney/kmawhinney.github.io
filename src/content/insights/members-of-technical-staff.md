@@ -4,6 +4,8 @@ description: "AI is taking over coding, and it's making people who know how to c
 date: 2026-12-01
 featured: true
 tags: [Industry]
+cover: ./images/mts-banner.png
+coverAlt: "Stick figures: two cheering \"Member of Technical Staff\" characters, one at a laptop in an AI shirt, next to two confused \"Software Engineer\" characters"
 ---
 
 AI is taking over coding... and it’s making people who know how to code even more valuable.

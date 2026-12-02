@@ -17,10 +17,12 @@ interface Props {
   /** 'article' for posts; adds the publish date for search engines and link previews. */
   type?: 'website' | 'article';
   publishedTime?: Date;
+  /** Absolute or root-relative URL of a page-specific link-preview image. */
+  image?: string;
 }
 
-const { title, description = SITE.description, type = 'website', publishedTime } = Astro.props;
-const ogImage = new URL('/og.png', Astro.site);
+const { title, description = SITE.description, type = 'website', publishedTime, image } = Astro.props;
+const ogImage = new URL(image ?? '/og.png', Astro.site);
 const pageTitle = title ? `${title} — ${SITE.name}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
