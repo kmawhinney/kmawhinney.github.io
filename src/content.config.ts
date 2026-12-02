@@ -13,6 +13,8 @@ const insights = defineCollection({
     draft: z.boolean().default(false),
     // Show this post in the "Featured" list on the home page.
     featured: z.boolean().default(false),
+    // Topic(s) for the post: one or both of these.
+    tags: z.array(z.enum(['Career', 'Industry'])).max(2).default([]),
   }),
 });
 

@@ -12,6 +12,10 @@
   --muted-2: #8d8d8a;
   --line: #ececea;
   --fill: #f2f1ee;
+  --text-2: #6b6b67; /* secondary text: captions, notes, dates */
+  --text-3: #7c7c78; /* tertiary text: org lines, list dates */
+  --draft-bg: #fdf1d8;
+  --draft-fg: #8a5a00;
 
   --sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
@@ -21,6 +25,22 @@
   --gutter: 24px;
 
   color-scheme: light;
+}
+
+/* Dark palette, only when the toggle has chosen dark. Light is the default. */
+:root[data-theme='dark'] {
+  --bg: #0f0f0e;
+  --ink: #ededeb;
+  --ink-soft: #d8d8d4;
+  --muted: #5e5e5a;
+  --muted-2: #8e8e89;
+  --line: #262624;
+  --fill: #1c1c1a;
+  --text-2: #a5a5a0;
+  --text-3: #92928d;
+  --draft-bg: #3a2d10;
+  --draft-fg: #f1c66d;
+  color-scheme: dark;
 }
 
 *,
@@ -207,13 +227,52 @@ a {
 }
 
 .prose img {
-  max-width: 100%;
+  display: block;
+  /* Screenshots are usually 2x; capping the width keeps their text close to body-text size */
+  width: 100%;
+  max-width: 440px;
   height: auto;
-  border-radius: 4px;
+  margin-inline: auto;
+  border-radius: 10px;
+}
+
+/* Two images written on the same line in Markdown sit side by side (stacked on phones) */
+.prose p:has(> img + img) {
+  display: flex;
+  gap: 12px;
+}
+.prose p:has(> img + img) img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .prose p:has(> img + img) {
+    flex-direction: column;
+  }
 }
 
 .prose hr {
   border: 0;
   border-top: 1px solid var(--line);
   margin: 48px 0;
+}
+
+/* Post tag colours (used by the Insights list and post pages) */
+[data-tag='Career'] {
+  --tag-bg: #e4f1e8;
+  --tag-fg: #2e6a43;
+}
+[data-tag='Industry'] {
+  --tag-bg: #e5edf9;
+  --tag-fg: #2f5390;
+}
+:root[data-theme='dark'] [data-tag='Career'] {
+  --tag-bg: #16301f;
+  --tag-fg: #92d3a8;
+}
+:root[data-theme='dark'] [data-tag='Industry'] {
+  --tag-bg: #172641;
+  --tag-fg: #a3c0f2;
 }
